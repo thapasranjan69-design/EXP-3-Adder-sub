@@ -18,9 +18,9 @@ half_add_sub.v	Arithmetic-circuit RTL
 half_add_sub_tb.v	Stimulus and VCD generation
 
 ### Verilog Program
-``
+```
 half_add_sub.v // Experiment 3 : Half Adder and Half Subtractor module half_add_sub (    input  A, B,    output Sum,    output Carry,    output Diff,    output Borrow );    // Half Adder    assign Sum   = A ^ B;      // Sum    = A xor B    assign Carry = A & B;      // Carry  = A . B    // Half Subtractor    assign Diff   = A ^ B;     // Diff   = A xor B    assign Borrow = ~A & B;    // Borrow = A' . B endmodule
-``
+```
 
 ### Testbench Program
 ```
