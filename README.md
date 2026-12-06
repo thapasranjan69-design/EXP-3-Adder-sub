@@ -18,9 +18,10 @@ half_add_sub.v	Arithmetic-circuit RTL
 half_add_sub_tb.v	Stimulus and VCD generation
 
 ### Verilog Program
-```
+``
 half_add_sub.v // Experiment 3 : Half Adder and Half Subtractor module half_add_sub (    input  A, B,    output Sum,    output Carry,    output Diff,    output Borrow );    // Half Adder    assign Sum   = A ^ B;      // Sum    = A xor B    assign Carry = A & B;      // Carry  = A . B    // Half Subtractor    assign Diff   = A ^ B;     // Diff   = A xor B    assign Borrow = ~A & B;    // Borrow = A' . B endmodule
-```
+``
+
 ### Testbench Program
 ```
 half_add_sub_tb.v // Testbench for half_add_sub module tb3;    reg  A, B;    wire Sum, Carry, Diff, Borrow;    integer i;    // Instantiate the design under test    half_add_sub uut (.A(A), .B(B), .Sum(Sum), .Carry(Carry),                      .Diff(Diff), .Borrow(Borrow));    initial begin        // Waveform dump for DVE        $dumpfile("half_add_sub.vcd");        $dumpvars(0, tb3);        $display(" A B | Sum Carry Diff Borrow");        $display("-----+----------------------");        $monitor(" %b %b |  %b    %b     %b    %b", A, B, Sum, Carry, Diff, Borrow);        // Apply all 4 input combinations        for (i = 0; i < 4; i = i + 1) begin            {A, B} = i;            #10;        end        $finish;    end endmodule
